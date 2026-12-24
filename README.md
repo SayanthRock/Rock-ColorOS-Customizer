@@ -24,6 +24,10 @@ Wallpaper (photo/gradient/clear), Theme Store, launcher, font size, battery %, 1
 ## Root extra options
 First-launch root permission prompt when a root manager is detected. Overlay list, grant write-settings, DPI 360/420/reset, animation 0.5x/1x/off, night mode on/off/auto, hide/restore status icons, restart SystemUI, reboot, open Magisk/KernelSU/APatch/LSPosed. Every command shows real output.
 
+> **Magisk 31.1 — no root pop-up:** Magisk 31.1, released on 24 October 2026, removed the root pop-up, so an app you have not allowed is refused without a prompt. If Magisk is the root manager on your phone, add/allow **Rock-ColorOS-Customizer** in Magisk's **Superuser** tab first, then tap Root check in the app — do not judge its root options before allowing it there.
+>
+> **മലയാളം:** Magisk 31.1-ൽ root ചോദിക്കുന്ന pop-up ഇല്ല. Allow ചെയ്യാത്ത app-ന് prompt ഇല്ലാതെ തന്നെ root കിട്ടില്ല. Magisk ആണ് root manager എങ്കിൽ Magisk → **Superuser** tab-ൽ **Rock-ColorOS-Customizer** allow ചെയ്ത ശേഷം app-ൽ Root check അമർത്തൂ.
+
 ## Honest limits
 System font, SystemUI restyle and silent icon-pack changes are blocked by Android/OEM without a tested root overlay module — those buttons open Theme Store / real settings and are labelled, never faked. No direct /system, /vendor, /product or /system_ext writes.
 
