@@ -450,6 +450,7 @@ public class MainActivity extends Activity {
                 "Guidance");
 
         section("Root permission", rootManagerLabel() + " — Allow അമർത്തിയാൽ root manager ചോദിക്കും");
+        infoCard("Magisk 31.1 — root pop-up ഇല്ല", magiskNote(), "Important");
         action("Root permission allow ചെയ്യൂ (su id)", true, v -> runRoot("id", "Root check"));
         action("Check root again", false, v -> runRoot("id", "Root check"));
         action("Overlay list (root)", false, v -> runRoot("cmd overlay list", "Overlays"));
@@ -532,6 +533,7 @@ public class MainActivity extends Activity {
         infoCard("Root വേണോ? Do I need root?", "വേണ്ട. Wallpaper, gradient, font size, battery %, time format, "
                 + "Theme Store — എല്ലാം root ഇല്ലാതെ പ്രവർത്തിക്കും. Root ഉണ്ടെങ്കിൽ Root tab-ൽ extra options കിട്ടും.",
                 "No root needed");
+        infoCard("Magisk 31.1 — root pop-up ഇല്ല", magiskNote(), "Important");
         infoCard("Phone test — ഇങ്ങനെ പരീക്ഷിക്കൂ", "1) Theme → gradient → Both അമർത്തൂ, home+lock മാറിയോ നോക്കൂ.\n"
                 + "2) Display → permission allow ചെയ്യൂ → font Large, battery Show %, 24-hour പരീക്ഷിക്കൂ.\n"
                 + "3) Theme Store തുറക്കുന്നുണ്ടോ നോക്കൂ.\n"
@@ -712,6 +714,16 @@ public class MainActivity extends Activity {
                 () -> runRoot("wm density " + dpi, "Density " + dpi));
     }
 
+    private String magiskNote() {
+        return "Magisk 31.1 (24 October 2026) no longer asks for root permission — the root pop-up was removed, "
+                + "so an app you have not allowed is refused without a prompt. If Magisk is your root manager, "
+                + "open Magisk → Superuser tab and allow Rock-ColorOS-Customizer there first, then come back and "
+                + "tap Root check. Do not judge the root options before allowing it there.\n"
+                + "മലയാളം: Magisk 31.1-ൽ root ചോദിക്കുന്ന pop-up ഇല്ല. Allow ചെയ്യാത്ത app-ന് prompt ഇല്ലാതെ തന്നെ "
+                + "root കിട്ടില്ല. Magisk ആണ് root manager എങ്കിൽ Magisk → Superuser tab-ൽ Rock-ColorOS-Customizer "
+                + "allow ചെയ്ത ശേഷം ഇവിടെ Root check അമർത്തൂ.";
+    }
+
     private void runRoot(String command, String title) {
         toast("Asking root manager…");
         new Thread(() -> {
@@ -726,10 +738,16 @@ public class MainActivity extends Activity {
                 }
                 int code = p.waitFor();
                 out = "exit=" + code + "\n" + (sb.length() == 0 ? "(no output — command ran)" : sb.toString().trim());
-                if (code != 0 && sb.length() == 0) out += "\nRoot may be denied or not installed. Unrooted options still work.";
+                if (code != 0) out += "\n\nRoot was denied or not available — no pop-up may have appeared. "
+                        + "Magisk 31.1 removed the root pop-up: open Magisk → Superuser tab, allow "
+                        + "Rock-ColorOS-Customizer there, then tap Root check again.\n"
+                        + "മലയാളം: Root കിട്ടിയില്ല, pop-up വന്നില്ലായിരിക്കാം. Magisk → Superuser tab-ൽ ഈ app "
+                        + "allow ചെയ്ത ശേഷം വീണ്ടും Root check അമർത്തൂ. Root ഇല്ലെങ്കിലും ബാക്കി options പ്രവർത്തിക്കും.";
             } catch (Exception e) {
                 out = "Root not available: " + e.getMessage()
-                        + "\nThis is normal on unrooted phones. Use the Shizuku / ADB commands below.";
+                        + "\nThis is normal on unrooted phones. Use the Shizuku / ADB commands below."
+                        + "\nIf Magisk 31.1 is your root manager, it shows no root pop-up — allow "
+                        + "Rock-ColorOS-Customizer in Magisk → Superuser tab first, then try again.";
             }
             final String msg = out;
             runOnUiThread(() -> new AlertDialog.Builder(this)
